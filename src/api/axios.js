@@ -4,19 +4,20 @@ const API = axios.create({
   baseURL: "http://localhost:5000/api",
 });
 
-// Add token automatically
 API.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem("token");
+    const rawToken = localStorage.getItem("token");
 
-    if (token) {
-      const cleanToken = token.replace(/^Bearer\s+/i, "").trim();
-      config.headers.Authorization = `Bearer ${cleanToken}`;
+    if (rawToken && rawToken !== "null" && rawToken !== "undefined") {
+      const cleanToken = rawToken.replace(/^Bearer\s+/i, "").trim();
+
+      if (cleanToken) {
+        config.headers.Authorization = `Bearer ${cleanToken}`;
+      }
     }
 
     return config;
   },
-
   (error) => {
     return Promise.reject(error);
   },

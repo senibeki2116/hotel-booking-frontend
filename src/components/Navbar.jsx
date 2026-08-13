@@ -12,6 +12,7 @@ function Navbar() {
       {user ? (
         <>
           <Link to="/profile">Profile</Link>
+          <Link to="/my-bookings">My Bookings</Link>
 
           <button onClick={logout}>Logout</button>
         </>
